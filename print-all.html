@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wild Creations — Colour-by-Number Complete Set</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#23301f;
+    --ink-soft:#4d5a45;
+    --forest-deep:#223022;
+    --rust:#b0501f;
+    --gold:#c8973f;
+    --cream:#fbf6ea;
+    --paper-edge:#ddccab;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:'Archivo', sans-serif;
+    color:var(--ink);
+    background:#fff;
+  }
+  h1,h2,h3,.serif{ font-family:'Fraunces', serif; font-weight:600; letter-spacing:-0.01em; }
+
+  @page{ size:letter; margin:12mm; }
+
+  .sheet{
+    width:100%;
+    height:100vh;
+    page-break-after:always;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .sheet:last-child{ page-break-after:auto; }
+
+  /* ============ COVER PAGE ============ */
+  .cover{
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(35,48,31,0.08) 1px, transparent 1.6px) 0 0/24px 24px,
+      #f3ead9;
+  }
+  .cover .mark{
+    width:84px; height:84px;
+    border:2px solid var(--gold);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:28px;
+  }
+  .cover .mark svg{ width:44px; height:44px; stroke:var(--gold); fill:none; stroke-width:1.3; }
+  .cover .eyebrow{
+    font-size:13px; font-weight:700; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--rust); margin-bottom:18px;
+  }
+  .cover h1{
+    font-size:56px; margin:0; color:var(--forest-deep); line-height:1.05;
+  }
+  .cover h1 em{ color:var(--rust); font-style:italic; }
+  .cover .tagline{
+    margin-top:22px; font-size:16px; color:var(--ink-soft); max-width:520px;
+    line-height:1.6; font-style:italic; font-family:'Fraunces', serif;
+  }
+  .cover .stat-row{
+    margin-top:40px; display:flex; gap:36px;
+  }
+  .cover .stat{ text-align:center; }
+  .cover .stat b{ display:block; font-family:'Fraunces', serif; font-size:30px; color:var(--forest-deep); }
+  .cover .stat span{ font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:600; }
+  .cover .cover-credit{
+    position:absolute; bottom:14mm; left:0; right:0; text-align:center;
+    font-size:12px; color:var(--ink-soft);
+  }
+  .cover .cover-credit b{ color:var(--ink); }
+  .cover{ position:relative; }
+
+  /* ============ CONTACT-SHEET (reference photos) PAGES ============ */
+  .contact-sheet{ padding:4mm 2mm; }
+  .contact-sheet .cs-head{
+    flex:0 0 auto;
+    display:flex; justify-content:space-between; align-items:baseline;
+    border-bottom:2px solid var(--forest-deep);
+    padding-bottom:8px; margin-bottom:14px;
+  }
+  .contact-sheet .cs-head h2{ font-size:20px; margin:0; color:var(--forest-deep); }
+  .contact-sheet .cs-head span{
+    font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink-soft); font-weight:600;
+  }
+  .cs-grid{
+    flex:1 1 auto;
+    min-height:0;
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    grid-auto-rows:1fr;
+    gap:8px;
+  }
+  .cs-item{
+    display:flex; flex-direction:column;
+    border:1px solid var(--paper-edge);
+    border-radius:3px;
+    overflow:hidden;
+    background:var(--cream);
+  }
+  .cs-item .cs-photo{
+    flex:1 1 auto; min-height:0;
+    background:#eee;
+    overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .cs-item .cs-photo img{ max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block; }
+  .cs-item .cs-label{
+    flex:0 0 auto; padding:4px 6px;
+    font-size:8.5px; line-height:1.25;
+  }
+  .cs-item .cs-plate{
+    font-weight:800; color:var(--rust); letter-spacing:0.04em; font-size:7.5px; text-transform:uppercase;
+  }
+  .cs-item .cs-title{ font-weight:700; color:var(--ink); font-size:9px; }
+
+  /* ============ PLATE PAGES ============ */
+  .plate-sheet{ padding:0; }
+  .plate-head{ flex:0 0 auto; margin-bottom:8px; }
+  .plate-head .eyebrow{
+    display:flex; align-items:center; gap:10px;
+    font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--rust); margin-bottom:6px;
+  }
+  .plate-head .eyebrow::before{ content:""; width:26px; height:1px; background:var(--rust); }
+  .plate-head h2{ font-size:22px; margin:0; color:var(--forest-deep); }
+  .plate-head h2 .fam{
+    display:block; font-style:italic; font-weight:500; color:var(--ink-soft);
+    font-size:0.55em; margin-top:3px; font-family:'Fraunces',serif;
+  }
+  .plate-head .plate-desc{ margin:8px 0 0; font-size:11.5px; line-height:1.5; max-width:680px; color:#222; }
+
+  .plate-img-wrap{
+    flex:1 1 auto; min-height:0;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:6px;
+  }
+  .plate-img-wrap img{
+    max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; margin:0 auto;
+  }
+
+  .plate-credit{
+    flex:0 0 auto;
+    display:flex; justify-content:center; align-items:center; flex-wrap:wrap;
+    margin-top:8px; padding-top:8px;
+    border-top:1px solid #ccc;
+    font-size:10px; color:#333;
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script>
+(function(){
+  "use strict";
+  var BASE = "images/wild-creations-colour-by-number-animals/";
+
+  var PAGES = [
+    { id:"elk2",              title:"Alpine Ridge Bull",        category:"wildlife", desc:"A muscular bull elk with prominent antlers stands on rocky terrain against a dramatic backdrop of distant mountains and autumn-colored forest valleys.", coloring:BASE+"elk2-colouring.webp",              photo:BASE+"elk2.webp" },
+    { id:"elk",               title:"Antler Browsing",          category:"wildlife", desc:"A solitary bull elk with large branching antlers browses on evergreen vegetation atop a rocky mountain slope overlooking a misty valley.",              coloring:BASE+"elk-coloring.webp",                photo:BASE+"elk.webp" },
+    { id:"wild-horse",        title:"Bay Horse Walking",        category:"farm",     desc:"A dark bay horse walks across a leaf-covered farm path beneath towering oaks with farm structures visible in the background.",                            coloring:BASE+"wild-horse-colouring.webp",        photo:BASE+"wild-horse.webp" },
+    { id:"black-chicken",     title:"Black Hen in Pasture",     category:"farm",     desc:"A black chicken stands on open grassland with wooden fence posts visible in the background under clear blue sky.",                                          coloring:BASE+"black-chicken-colouring.webp",     photo:BASE+"black-chicken.webp" },
+    { id:"red-rooster",       title:"Brown Rooster Portrait",   category:"farm",     desc:"A striking chestnut-brown rooster with black tail feathers stands alert on a dirt farm road, with additional chickens and farm structures nearby.",         coloring:BASE+"red-rooster-coloring.webp",        photo:BASE+"red-rooster.webp" },
+    { id:"black-monkey",      title:"Colobus Monkey Resting",   category:"wildlife", desc:"A black-and-white colobus monkey sits on a branch among moss-covered trees and lush tropical understory vegetation.",                                       coloring:BASE+"black-monkey-colouring.webp",      photo:BASE+"black-monkey.webp" },
+    { id:"crow",               title:"Crow in Winter Landscape", category:"wildlife", desc:"A dark crow stands in deep snow beside bare branches, with a snow-covered boreal forest stretching across the distant landscape.",                          coloring:BASE+"crow-coloring.webp",               photo:BASE+"crow.webp" },
+    { id:"girl-and-fox",      title:"Curious Fox Meeting",      category:"wildlife", desc:"A child sits beside a river encountering a curious fox with russet and grey fur on a sandy beach strewn with autumn-lit boulders.",                          coloring:BASE+"girl-and-fox-colouring.webp",      photo:BASE+"girl-and-fox.webp" },
+    { id:"flamingo3",         title:"Flamingo in Marshland",    category:"wildlife", desc:"A pink flamingo stands in natural wetland habitat surrounded by tall marsh grasses and shallow water with rocks visible in the stream.",                    coloring:BASE+"flamingo3-colouring.webp",         photo:BASE+"flamingo3.webp" },
+    { id:"golden-eagle",      title:"Golden Eagle in Flight",   category:"wildlife", desc:"A golden-brown eagle soars in profile against a mountainous valley backdrop with snow-capped peaks and forested slopes.",                                    coloring:BASE+"golden-eagle-colouring.webp",      photo:BASE+"golden-eagle.webp" },
+    { id:"woodpecker",        title:"Great Spotted Woodpecker", category:"wildlife", desc:"A great spotted woodpecker with distinctive black, white, and red plumage clings to a pale birch tree trunk in a dense forest setting.",                     coloring:BASE+"woodpecker-colouring.webp",        photo:BASE+"woodpecker.webp" },
+    { id:"grizzley-bear",     title:"Grizzly in Mountain Valley",category:"wildlife", desc:"A brown grizzly bear walks through alpine meadow grass with a pristine river valley, coniferous forest, and mountain peaks in the background.",             coloring:BASE+"grizzley-bear-coloring.webp",      photo:BASE+"grizzley-bear.webp" },
+    { id:"goat",              title:"Herd at Rest",             category:"farm",     desc:"A white goat rests in the foreground of a fenced pasture while other goats graze behind it, with forest and mountains beneath an overcast sky.",           coloring:BASE+"goat-colouring.webp",              photo:BASE+"goat.webp" },
+    { id:"mountain-lion",     title:"Mountain Lion in Mist",    category:"wildlife", desc:"A tan cougar walks through an ancient coniferous forest with moss-covered ground and misty evergreen trees in a temperate woodland setting.",                coloring:BASE+"mountain-lion-colouring.webp",     photo:BASE+"mountain-lion.webp" },
+    { id:"white-tail-deer-2", title:"Mule Deer and Magpie",     category:"wildlife", desc:"A mule deer buck and doe stand together on a snowy hillside with a magpie in flight overhead, overlooking an autumn valley below.",                        coloring:BASE+"white-tail-deer-2-colouring.webp", photo:BASE+"white-tail-deer-2.webp" },
+    { id:"barred-owl",        title:"Owl in Moonlight",         category:"wildlife", desc:"A barred owl with striking facial markings sits on a moss-covered branch beneath frosted evergreens under a bright moon.",                                  coloring:BASE+"barred-owl-colouring.webp",        photo:BASE+"barred-owl.webp" },
+    { id:"timber-wolf",       title:"Pack in Winter",           category:"wildlife", desc:"Two gray wolves rest in pristine snow surrounded by snow-laden evergreen trees with snow-capped mountains visible through the forest.",                     coloring:BASE+"timber-wolf-colouring.webp",       photo:BASE+"timber-wolf.webp" },
+    { id:"dryocopus-woodpecker",title:"Pileated Woodpecker",    category:"wildlife", desc:"A striking pileated woodpecker with bright red crest and black-and-white plumage clings to a lichen-covered tree trunk surrounded by green forest.",        coloring:BASE+"dryocopus-woodpecker-colouring.webp",photo:BASE+"dryocopus-woodpecker.webp" },
+    { id:"north-american-porcupine",title:"Porcupine Climbing Birch",category:"wildlife",desc:"A brown porcupine climbs a white-barked birch tree surrounded by other birches in a snowy winter forest with mountains visible in the distance.",        coloring:BASE+"north-american-porcupine-colouring.webp",photo:BASE+"north-american-porcupine.webp" },
+    { id:"saiga-antelope",    title:"Pronghorn Family",         category:"wildlife", desc:"A pronghorn doe and fawn stand together in high sagebrush prairie with distant mountains and cottonwoods under a clear sky.",                              coloring:BASE+"saige-antelope-colouring.webp",    photo:BASE+"saiga-antelope.webp" },
+    { id:"flying-squirrel",   title:"Squirrels Leaping",        category:"wildlife", desc:"Two reddish-brown squirrels leap playfully between coniferous tree branches high above a mountainous forested valley landscape.",                          coloring:BASE+"flying-squirrel-colouring.webp",   photo:BASE+"flying-squirrel.webp" },
+    { id:"moose",             title:"Wandering Moose",          category:"wildlife", desc:"A dark brown moose walks through boreal forest terrain with coniferous trees, an owl visible on a branch above, and a river in the distance.",             coloring:BASE+"moose-colouring.webp",             photo:BASE+"moose.webp" },
+    { id:"elk-3",             title:"Winter Elk Encounter",     category:"wildlife", desc:"Two muscular bull elk with impressive multi-pointed antlers graze together on snowy ground surrounded by winter forest landscape.",                          coloring:BASE+"elk-3-colouring.webp",             photo:BASE+"elk-3.webp" },
+    { id:"timberwolf2",       title:"Wolves at Rest",           category:"wildlife", desc:"Two wolves relax in the snow beneath a dense forest of snow-covered pines, their tan and dark fur contrasting with the white landscape.",                   coloring:BASE+"timberwolf2-colouring.webp",       photo:BASE+"timberwolf2.webp" },
+    { id:"baby-pig",          title:"Young Piglet Portrait",    category:"farm",     desc:"A black piglet stands alert on straw-covered ground, gazing toward the camera with its characteristic snout and alert expression.",                          coloring:BASE+"baby-pig-colouring.webp",          photo:BASE+"baby-pig.webp" }
+  ];
+  PAGES.forEach(function(p, i){
+    p.plate = i + 1;
+    /* Use pre-optimized, resized copies so the exported PDF stays a
+       reasonable download size instead of embedding full-res source art. */
+    p.coloring = "print-assets/plates/" + p.id + ".jpg";
+    p.photo = "print-assets/thumbs/" + p.id + ".jpg";
+  });
+
+  function categoryLabel(cat){ return cat === "farm" ? "Farm & Pasture" : "Wildlife"; }
+  function pad(n){ return String(n).padStart(2, "0"); }
+
+  var root = document.getElementById("root");
+  var html = "";
+
+  /* ---------- COVER ---------- */
+  html += ''+
+    '<section class="sheet cover">' +
+      '<div class="mark"><svg viewBox="0 0 24 24"><path d="M12 3c-2.5 2-4 5-4 8a4 4 0 0 0 8 0c0-3-1.5-6-4-8z"/><path d="M8 15c-2 1-3 3-3 5M16 15c2 1 3 3 3 5"/></svg></div>' +
+      '<div class="eyebrow">A Field Guide to Printable Wildlife Art</div>' +
+      '<h1>Wild Creations<br><em>Colour by Number</em></h1>' +
+      '<p class="tagline">Twenty-five hand-illustrated animal &amp; farmyard scenes, each paired with a true-to-life reference photograph &mdash; ready to print and colour, one plate at a time.</p>' +
+      '<div class="stat-row">' +
+        '<div class="stat"><b>'+PAGES.length+'</b><span>Colour Plates</span></div>' +
+        '<div class="stat"><b>'+PAGES.length+'</b><span>Reference Photos</span></div>' +
+        '<div class="stat"><b>1</b><span>Page Per Plate</span></div>' +
+      '</div>' +
+      '<div class="cover-credit">Artwork &amp; photography by <b>Kris Yanke</b> &nbsp;&middot;&nbsp; krisyanke.com/colour-me</div>' +
+    '</section>';
+
+  /* ---------- CONTACT SHEETS (reference photos) ---------- */
+  var perPage = 15;
+  var pageCount = Math.ceil(PAGES.length / perPage);
+  for(var s = 0; s < pageCount; s++){
+    var chunk = PAGES.slice(s*perPage, s*perPage + perPage);
+    var items = chunk.map(function(p){
+      return '<div class="cs-item">' +
+        '<div class="cs-photo"><img src="'+p.photo+'" alt="'+p.title+'"></div>' +
+        '<div class="cs-label"><div class="cs-plate">Plate '+pad(p.plate)+'</div><div class="cs-title">'+p.title+'</div></div>' +
+      '</div>';
+    }).join("");
+    html += ''+
+      '<section class="sheet contact-sheet">' +
+        '<div class="cs-head"><h2>Reference Photo Index</h2><span>Sheet '+(s+1)+' of '+pageCount+' &mdash; Plates '+pad(chunk[0].plate)+'&ndash;'+pad(chunk[chunk.length-1].plate)+'</span></div>' +
+        '<div class="cs-grid">'+items+'</div>' +
+      '</section>';
+  }
+
+  /* ---------- PLATE PAGES ---------- */
+  PAGES.forEach(function(p){
+    html += ''+
+      '<section class="sheet plate-sheet">' +
+        '<div class="plate-head">' +
+          '<div class="eyebrow">Plate '+pad(p.plate)+' of '+PAGES.length+' &mdash; '+categoryLabel(p.category)+'</div>' +
+          '<h2>'+p.title+'<span class="fam">Colour-by-Number Edition</span></h2>' +
+          '<p class="plate-desc">'+p.desc+'</p>' +
+        '</div>' +
+        '<div class="plate-img-wrap"><img src="'+p.coloring+'" alt="'+p.title+' colour by number"></div>' +
+        '<div class="plate-credit">Artwork &amp; photography by <strong>&nbsp;Kris Yanke&nbsp;</strong> &middot; krisyanke.com/colour-me</div>' +
+      '</section>';
+  });
+
+  root.innerHTML = html;
+
+  /* Signal readiness for headless PDF capture once every image has loaded */
+  var imgs = Array.prototype.slice.call(document.images);
+  var remaining = imgs.length;
+  if(remaining === 0){ window.__PDF_READY__ = true; }
+  imgs.forEach(function(img){
+    if(img.complete){ done(); }
+    else{
+      img.addEventListener("load", done);
+      img.addEventListener("error", done);
+    }
+  });
+  function done(){
+    remaining--;
+    if(remaining <= 0){ window.__PDF_READY__ = true; }
+  }
+})();
+</script>
+</body>
+</html>
